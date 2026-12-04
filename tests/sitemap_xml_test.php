@@ -5,7 +5,8 @@ require __DIR__ . '/../src/view/sitemap_xml.php';
 
 $xml = sitemap_xml(new DateTimeImmutable('2026-12-04 10:00:00', new DateTimeZone('UTC')));
 assert(str_contains($xml, '<loc>https://mortz.dk/</loc>'));
-assert(str_contains($xml, '<lastmod>2026-12-04</lastmod>'));
+assert(str_contains($xml, '<loc>https://mortz.dk/uses</loc>'));
+assert(substr_count($xml, '<lastmod>2026-12-04</lastmod>') === 2); // both urls dated
 assert(!str_contains($xml, 'changefreq')); // Google documents both as ignored; omitted deliberately
 assert(!str_contains($xml, 'priority'));
 

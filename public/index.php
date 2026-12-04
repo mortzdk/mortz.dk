@@ -91,6 +91,7 @@ try {
           <a href="#cv">cv</a>
           <a href="#projects">projects</a>
           <a href="#homelab">homelab</a>
+          <a href="/uses">uses</a>
           <a href="#contact">contact</a>
         </nav>
         <button id="theme-toggle" aria-label="Toggle light and dark mode" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);cursor:pointer;font-family:inherit;font-size:12px">
@@ -120,6 +121,10 @@ try {
         through and through — football, handball and padel, and I'll happily watch just about
         anything — though a second ACL operation has retired me from football and handball, so
         these days it's padel when I get the chance. I also enjoy playing chess, and I'm an eager Hacker News reader.
+      </p>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:4px">$ cat now.txt</div>
+      <p style="margin:0 0 24px;font-size:14px;color:var(--text-secondary);max-width:620px">
+        Adding features to <a href="https://github.com/mortzdk/onion">Onion</a>, my multi-layer load balancer written in C, and getting it ready for an alpha release.
       </p>
       <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="https://github.com/mortzdk/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
