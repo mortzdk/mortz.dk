@@ -122,15 +122,15 @@ try {
         anything — though a second ACL operation has retired me from football and handball, so
         these days it's padel when I get the chance. I also enjoy playing chess, and I'm an eager Hacker News reader.
       </p>
-      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:4px">$ cat now.txt</div>
-      <p style="margin:0 0 24px;font-size:14px;color:var(--text-secondary);max-width:620px">
-        Adding features to <a href="https://github.com/mortzdk/onion">Onion</a>, my multi-layer load balancer written in C, and getting it ready for an alpha release.
-      </p>
-      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px">
         <a href="https://github.com/mortzdk/" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
         <a href="https://www.linkedin.com/in/morten-n-01a124b6/" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">LinkedIn</a>
         <a href="https://news.ycombinator.com/user?id=mortz" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
       </div>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:4px">$ cat now.txt</div>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);max-width:620px">
+        Adding features to <a href="https://github.com/mortzdk/onion">Onion</a>, my multi-layer load balancer written in C, and getting it ready for an alpha release.
+      </p>
     </div>
   </section>
 
