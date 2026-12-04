@@ -58,11 +58,11 @@ if (php_sapi_name() !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') ===
     $rawBody = (string) file_get_contents('php://input');
     $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
-    $salt = getenv('ANALYTICS_HASH_SALT') ?: 'dev-insecure-salt';
 
-    $logEvent = function (string $event, array $detail) use ($ua, $ip, $salt): void {
+    $logEvent = function (string $event, array $detail) use ($ua, $ip): void {
         try {
             $pdo = analytics_pdo();
+            $salt = analytics_hash_salt();
         } catch (\Throwable $e) {
             error_log('analytics: ' . $e->getMessage());
 

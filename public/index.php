@@ -30,7 +30,7 @@ try {
         'acceptLanguage' => $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null,
         'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
         'now' => new DateTimeImmutable(),
-        'salt' => getenv('ANALYTICS_HASH_SALT') ?: 'dev-insecure-salt',
+        'salt' => analytics_hash_salt(),
     ]);
 } catch (\Throwable $e) {
     error_log('analytics: ' . $e->getMessage());

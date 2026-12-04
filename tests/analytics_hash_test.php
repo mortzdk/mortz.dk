@@ -18,4 +18,18 @@ assert($a !== $d); // different salt -> different hash
 
 assert(preg_match('/^[a-f0-9]{64}$/', $a) === 1);
 
+// analytics_hash_salt() must throw rather than fall back to a known default -- a fallback
+// literal would be public knowledge now that this source is public, defeating the salt.
+putenv('ANALYTICS_HASH_SALT'); // ensure unset
+try {
+    analytics_hash_salt();
+    assert(false); // unreachable: the line above must throw
+} catch (RuntimeException $e) {
+    // expected
+}
+
+putenv('ANALYTICS_HASH_SALT=real-salt-value');
+assert(analytics_hash_salt() === 'real-salt-value');
+putenv('ANALYTICS_HASH_SALT'); // leave env clean for any later test in the same process
+
 echo "analytics_hash_test: all assertions passed\n";
