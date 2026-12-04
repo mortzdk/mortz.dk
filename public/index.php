@@ -267,6 +267,13 @@ try {
         <div class="card">
           <h3 style="margin:0 0 8px;font-size:16px;color:var(--text)"><?= h($hl['title']) ?></h3>
           <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7"><?= h($hl['desc']) ?></p>
+          <?php if (!empty($hl['links'])): ?>
+          <div style="display:flex;gap:14px;margin-top:8px">
+            <?php foreach ($hl['links'] as $l): ?>
+            <a href="<?= h($l['url']) ?>" style="font-size:12px"><?= h($l['label']) ?></a>
+            <?php endforeach; ?>
+          </div>
+          <?php endif; ?>
           <?php if ($hl['title'] === 'Onion project fuzzer'): ?>
           <div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--text-secondary)">
             <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:<?= str_starts_with($fuzzerStatus, 'running') ? 'var(--accent)' : 'var(--text-secondary)' ?>"></span>
