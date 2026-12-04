@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 function skills(): array {
-    return ['PHP','Go','C','Nginx','Vim','SQL','Bash','Linux','Windows','C++','Rust','JavaScript','HTML','CSS','XML','XSLT','AI'];
+    return ['PHP','Go','C','Nginx','Vim','SQL','Redis','Bash','Linux','Windows','C++','Rust','JavaScript','HTML','CSS','XML','XSLT','AI'];
 }
 
 function skill_notes(): array {
@@ -13,6 +13,7 @@ function skill_notes(): array {
         ['name' => 'Nginx', 'comment' => 'At work and personally I use NGINX as a web server and load balancer.', 'links' => []],
         ['name' => 'Vim', 'comment' => 'My default editor is Vim, and I absolutely love it — I love that all my work, on and off servers, can be done using Vim.', 'links' => []],
         ['name' => 'SQL', 'comment' => 'Been using MySQL/MariaDB for as long as I can remember, and at work we also use ClickHouse, Postgres and FirebirdSQL.', 'links' => []],
+        ['name' => 'Redis', 'comment' => 'At work we use Redis to keep our webservers stateless, so session/state lives in Redis instead of on any individual instance — makes horizontal scaling and deploys much simpler.', 'links' => []],
         ['name' => 'Linux', 'comment' => 'Been using Linux as my default operating system since the start of university.', 'links' => []],
         ['name' => 'Windows', 'comment' => 'I maintain a fair share of Windows servers at work.', 'links' => []],
         ['name' => 'C++', 'comment' => "Only touched it with a small project that hasn't been published on GitHub.", 'links' => []],

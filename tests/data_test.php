@@ -9,8 +9,8 @@ require __DIR__ . '/../src/data/repos.php';
 assert(count(cv_early()) === 3);
 assert(count(cv_rest()) === 9);
 assert(cv_rest()[8]['kind'] === 'job' && str_contains(cv_rest()[8]['text'], 'Webbook'));
-assert(count(skills()) === 17);
-assert(count(skill_notes()) === 13);
+assert(count(skills()) === 18);
+assert(count(skill_notes()) === 14);
 assert(count(homelab()) === 2);
 assert(count(repos()) === 4);
 foreach (repos() as $r) {
