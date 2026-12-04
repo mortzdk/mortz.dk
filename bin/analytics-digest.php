@@ -23,3 +23,7 @@ if ($sent === false) {
 // 90-day row-level retention: delete anything older, regardless of whether the mail send above succeeded.
 $pdo->exec('DELETE FROM hits WHERE ts < NOW() - INTERVAL 90 DAY');
 $pdo->exec('DELETE FROM events WHERE ts < NOW() - INTERVAL 90 DAY');
+
+// Non-zero exit on mail failure so a systemd timer's own failure tracking surfaces a persistently
+// broken MTA, rather than the digest silently stopping forever with no operator-visible signal.
+exit($sent === false ? 1 : 0);

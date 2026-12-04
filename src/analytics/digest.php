@@ -23,7 +23,7 @@ function build_digest(PDO $pdo, DateTimeImmutable $from, DateTimeImmutable $to):
     $lines[] = '';
 
     $lines[] = 'Top pages:';
-    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'path', $range, 10), 'path'));
+    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'path', $range, 10)));
     $lines[] = '';
 
     $lines[] = 'Top referrers:';
@@ -31,24 +31,24 @@ function build_digest(PDO $pdo, DateTimeImmutable $from, DateTimeImmutable $to):
     if ($referrers === []) {
         $lines[] = '  (none)';
     } else {
-        $lines = array_merge($lines, format_counts($referrers, 'referrer_host'));
+        $lines = array_merge($lines, format_counts($referrers));
     }
     $lines[] = '';
 
     $lines[] = 'Browsers:';
-    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'browser', $range, 10), 'browser'));
+    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'browser', $range, 10)));
     $lines[] = '';
 
     $lines[] = 'Operating systems:';
-    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'os', $range, 10), 'os'));
+    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'os', $range, 10)));
     $lines[] = '';
 
     $lines[] = 'Device types:';
-    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'device_type', $range, 10), 'device_type'));
+    $lines = array_merge($lines, format_counts(top_counts($pdo, 'hits', 'device_type', $range, 10)));
     $lines[] = '';
 
     $lines[] = 'Events:';
-    $lines = array_merge($lines, format_counts(top_counts($pdo, 'events', 'event_name', $range, 10), 'event_name'));
+    $lines = array_merge($lines, format_counts(top_counts($pdo, 'events', 'event_name', $range, 10)));
 
     return implode("\n", $lines) . "\n";
 }
@@ -71,7 +71,7 @@ function top_counts(PDO $pdo, string $table, string $column, array $range, int $
 }
 
 // Formats top_counts() rows as "  label: n" lines (falls back to "(none)" for a NULL label).
-function format_counts(array $rows, string $labelName): array {
+function format_counts(array $rows): array {
     if ($rows === []) {
         return ['  (none)'];
     }
