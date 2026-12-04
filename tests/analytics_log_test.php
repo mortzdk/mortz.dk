@@ -26,6 +26,15 @@ log_event($pdo, 'cv_download', [
 $ev = $pdo->query("SELECT * FROM events WHERE event_name = 'cv_download'")->fetch(PDO::FETCH_ASSOC);
 assert($ev !== false);
 
+// an oversized detail (bigger than the VARCHAR(1024) column) must be capped, not fail the insert
+log_event($pdo, 'oversized_detail', [
+    'path' => '/', 'ua' => 'Mozilla/5.0 Test', 'ip' => '203.0.113.5',
+    'now' => new DateTimeImmutable('2026-12-04T10:06:00Z'), 'salt' => 'test-salt',
+    'detail' => str_repeat('x', 5000),
+]);
+$big = $pdo->query("SELECT * FROM events WHERE event_name = 'oversized_detail'")->fetch(PDO::FETCH_ASSOC);
+assert($big !== false && strlen($big['detail']) === 1024);
+
 // a broken PDO must not throw out of log_hit()
 $testDsn = getenv('ANALYTICS_TEST_DSN');
 if ($testDsn !== false) {

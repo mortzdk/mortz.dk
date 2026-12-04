@@ -64,7 +64,10 @@ function log_event(PDO $pdo, string $event, array $fields): void {
             'path' => (string) $fields['path'],
             'event_name' => $event,
             'visitor_hash' => $visitorHash,
-            'detail' => $fields['detail'] ?? null,
+            // detail is caller-controlled (ultimately public, client-supplied JSON via /track.php) and the
+            // column is a bounded VARCHAR(1024): cap it here so an oversized payload never fails the whole
+            // INSERT (MariaDB's strict mode errors, not truncates, on an overlong VARCHAR).
+            'detail' => isset($fields['detail']) ? substr((string) $fields['detail'], 0, 1024) : null,
         ]);
     } catch (\Throwable $e) {
         error_log('analytics: ' . $e->getMessage());

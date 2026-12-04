@@ -21,6 +21,6 @@ CREATE TABLE events (
     path VARCHAR(255) NOT NULL,
     event_name VARCHAR(64) NOT NULL,
     visitor_hash CHAR(64) NOT NULL,
-    detail VARCHAR(255) NULL,
+    detail VARCHAR(1024) NULL,
     INDEX (ts), INDEX (event_name)
 ) ENGINE=InnoDB;
