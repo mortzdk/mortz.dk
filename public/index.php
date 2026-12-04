@@ -6,6 +6,10 @@ require_once __DIR__ . '/../src/data/cv.php';
 require_once __DIR__ . '/../src/data/skills.php';
 require_once __DIR__ . '/../src/data/homelab.php';
 require_once __DIR__ . '/../src/data/repos.php';
+require_once __DIR__ . '/../src/analytics/hash.php';
+require_once __DIR__ . '/../src/analytics/ua.php';
+require_once __DIR__ . '/../src/analytics/db.php';
+require_once __DIR__ . '/../src/analytics/log.php';
 
 $experienceYears = experience_years();
 $copyrightYear = copyright_year();
@@ -13,6 +17,23 @@ $lastDeployed = last_deployed_date();
 $uptimeText = homelab_uptime_text();
 $contactValues = $contactValues ?? ['name' => '', 'email' => '', 'message' => ''];
 $contactErrors = $contactErrors ?? [];
+
+// analytics_pdo() can itself throw (e.g. DB unreachable) outside log_hit()'s own try/catch,
+// so the connection attempt is guarded here too: analytics being down must never break the page.
+try {
+    log_hit(analytics_pdo(), [
+        'path' => (string) ($_SERVER['REQUEST_URI'] ?? ''),
+        'query' => (string) ($_SERVER['QUERY_STRING'] ?? ''),
+        'referrer' => $_SERVER['HTTP_REFERER'] ?? null,
+        'ua' => (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
+        'acceptLanguage' => $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null,
+        'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+        'now' => new DateTimeImmutable(),
+        'salt' => getenv('ANALYTICS_HASH_SALT') ?: 'dev-insecure-salt',
+    ]);
+} catch (\Throwable $e) {
+    error_log('analytics: ' . $e->getMessage());
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -306,5 +327,6 @@ $contactErrors = $contactErrors ?? [];
   JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 ) ?>;</script>
 <script src="/assets/site.js?v=<?= h($lastDeployed) ?>" defer></script>
+<script src="/assets/analytics.js?v=<?= h($lastDeployed) ?>" defer></script>
 </body>
 </html>

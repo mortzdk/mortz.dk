@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+  function track(eventName) {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/track.php', JSON.stringify({ event: eventName, path: location.pathname }));
+    }
+  }
+
   var ICONS = {
     dark: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
     light: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -27,6 +33,7 @@
         if (themeAnnouncement) {
           themeAnnouncement.textContent = next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled';
         }
+        track('theme_toggle');
       });
     }
 
@@ -48,7 +55,11 @@
 
       var navLinks = siteNav.querySelectorAll('a');
       navLinks.forEach(function (link) {
-        link.addEventListener('click', closeNav);
+        link.addEventListener('click', function () {
+          closeNav();
+          var section = (link.getAttribute('href') || '').replace('#', '');
+          track('nav_' + section);
+        });
       });
     }
 
@@ -66,6 +77,7 @@
           return;
         }
         e.preventDefault();
+        track('vim_nav');
 
         var sectionIds = ['top', 'cv', 'skills', 'projects', 'homelab', 'contact'];
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -108,6 +120,7 @@
     // 4. CV download
     if (cvDownload) {
       cvDownload.addEventListener('click', function () {
+        track('cv_download');
         var data = window.__CV_DATA__ || { cvEarly: [], cvRest: [], skills: [] };
         var lines = [
           'MORTEN HOUMØLLER NYGAARD',
@@ -141,6 +154,7 @@
     // 5. Copy email
     if (copyEmail) {
       copyEmail.addEventListener('click', function () {
+        track('copy_email');
         navigator.clipboard.writeText('contact@mortz.dk').then(function () {
           copyEmail.textContent = 'copied!';
           setTimeout(function () {
