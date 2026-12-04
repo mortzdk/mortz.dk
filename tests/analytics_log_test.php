@@ -35,6 +35,25 @@ log_event($pdo, 'oversized_detail', [
 $big = $pdo->query("SELECT * FROM events WHERE event_name = 'oversized_detail'")->fetch(PDO::FETCH_ASSOC);
 assert($big !== false && strlen($big['detail']) === 1024);
 
+// an oversized Accept-Language value (bigger than the VARCHAR(64) column) must be capped at exactly
+// 64 bytes, not fail the insert with MariaDB's strict-mode "Data too long" error
+log_hit($pdo, [
+    'path' => '/', 'query' => '', 'referrer' => null,
+    'ua' => 'Mozilla/5.0 Test', 'acceptLanguage' => str_repeat('a', 70), 'ip' => '203.0.113.5',
+    'now' => new DateTimeImmutable('2026-12-04T10:10:00Z'), 'salt' => 'test-salt',
+]);
+$langRow = $pdo->query('SELECT * FROM hits ORDER BY id DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+assert($langRow !== false && strlen($langRow['accept_language']) === 64);
+
+// hits.path must store only the path, not the query string duplicated from the separate `query` column
+log_hit($pdo, [
+    'path' => '/cv?utm_source=linkedin&ref=abc', 'query' => 'utm_source=linkedin&ref=abc', 'referrer' => null,
+    'ua' => 'Mozilla/5.0 Test', 'acceptLanguage' => 'en-US', 'ip' => '203.0.113.5',
+    'now' => new DateTimeImmutable('2026-12-04T10:11:00Z'), 'salt' => 'test-salt',
+]);
+$pathRow = $pdo->query('SELECT * FROM hits ORDER BY id DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+assert($pathRow !== false && $pathRow['path'] === '/cv');
+
 // a broken PDO must not throw out of log_hit()
 $testDsn = getenv('ANALYTICS_TEST_DSN');
 if ($testDsn !== false) {

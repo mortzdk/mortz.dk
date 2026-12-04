@@ -21,6 +21,29 @@ function log_hit(PDO $pdo, array $fields): void {
         $uaInfo = parse_user_agent($ua);
         $visitorHash = daily_visitor_hash($ip, $ua, $now, $salt);
 
+        // hits.path stores only the path, never the query string -- that's already the separate
+        // `query` column's job, and duplicating it here would conflict with this project's stance of
+        // not storing tracking-parameter-laden query strings outside their own column. Parse it out
+        // the same way referrer_host/referrer_path are already parsed below.
+        $rawPath = (string) $fields['path'];
+        $parsedPath = parse_url($rawPath, PHP_URL_PATH);
+        $path = (is_string($parsedPath) && $parsedPath !== '') ? $parsedPath : '/';
+
+        // Several columns below are attacker/client-controlled in length (Accept-Language, User-Agent,
+        // Referer headers) with no cap applied before insert. MariaDB's strict mode (STRICT_TRANS_TABLES)
+        // *errors* (doesn't truncate) on an overlong VARCHAR, which would silently drop the whole row via
+        // this function's own try/catch. Cap each at its column's declared width with substr() -- the
+        // same pattern already used for events.detail in log_event(). This is a byte-oriented substr(),
+        // not mb_substr(): the hits table's default charset is utf8mb4 (a multibyte charset), so a cut
+        // can in theory land mid-codepoint, but the worst case is one trailing garbled/replacement
+        // character in a field nobody reads character-by-character, which is acceptable here.
+        $acceptLanguage = $fields['acceptLanguage'] !== null ? substr((string) $fields['acceptLanguage'], 0, 64) : null;
+        $query = substr((string) $fields['query'], 0, 255);
+        $referrerHostCapped = $referrerHost !== false && $referrerHost !== null ? substr($referrerHost, 0, 255) : null;
+        $referrerPathCapped = $referrerPath !== false && $referrerPath !== null ? substr($referrerPath, 0, 255) : null;
+        $uaRaw = substr($ua, 0, 512);
+        $path = substr($path, 0, 255);
+
         $stmt = $pdo->prepare(
             'INSERT INTO hits (ts, path, query, referrer_host, referrer_path, ua_raw, browser, '
             . 'browser_version, os, device_type, accept_language, visitor_hash) '
@@ -29,16 +52,16 @@ function log_hit(PDO $pdo, array $fields): void {
         );
         $stmt->execute([
             'ts' => $now->format('Y-m-d H:i:s'),
-            'path' => (string) $fields['path'],
-            'query' => (string) $fields['query'],
-            'referrer_host' => $referrerHost !== false ? $referrerHost : null,
-            'referrer_path' => $referrerPath !== false ? $referrerPath : null,
-            'ua_raw' => $ua,
+            'path' => $path,
+            'query' => $query,
+            'referrer_host' => $referrerHostCapped,
+            'referrer_path' => $referrerPathCapped,
+            'ua_raw' => $uaRaw,
             'browser' => $uaInfo['browser'],
             'browser_version' => $uaInfo['browser_version'],
             'os' => $uaInfo['os'],
             'device_type' => $uaInfo['device_type'],
-            'accept_language' => $fields['acceptLanguage'],
+            'accept_language' => $acceptLanguage,
             'visitor_hash' => $visitorHash,
         ]);
     } catch (\Throwable $e) {
