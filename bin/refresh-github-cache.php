@@ -31,16 +31,26 @@ $cacheDir = __DIR__ . '/../var';
 $cacheFile = $cacheDir . '/github-cache.json';
 $tmpFile = $cacheFile . '.tmp';
 
-if (!is_dir($cacheDir) && !mkdir($cacheDir, 0777, true) && !is_dir($cacheDir)) {
+$cacheDirExisted = is_dir($cacheDir);
+
+if (!$cacheDirExisted && !mkdir($cacheDir, 0777, true) && !is_dir($cacheDir)) {
     fwrite(STDERR, "Failed to create cache directory {$cacheDir}\n");
     exit(1);
 }
 
-// Don't rely on the invoking process's umask: the cache must be readable by
-// the http PHP-FPM user regardless of what umask the cron job runs under.
-if (!chmod($cacheDir, 0755)) {
-    fwrite(STDERR, "Failed to chmod cache directory {$cacheDir} to 0755\n");
-    exit(1);
+// Only chmod the cache directory when this script just created it. If the
+// directory already existed, its permissions are whatever was set up at
+// deploy time (potentially by a different owner), and we must not touch
+// them here: chmod() requires owning the file (or being root), so the
+// invoking user may be able to write into the directory via group
+// permissions yet still get EPERM trying to chmod it.
+if (!$cacheDirExisted) {
+    // Don't rely on the invoking process's umask: the cache must be readable by
+    // the http PHP-FPM user regardless of what umask the cron job runs under.
+    if (!chmod($cacheDir, 0755)) {
+        fwrite(STDERR, "Failed to chmod cache directory {$cacheDir} to 0755\n");
+        exit(1);
+    }
 }
 
 $json = json_encode($repos);
