@@ -117,37 +117,11 @@
       });
     }
 
-    // 4. CV download
+    // 4. CV download -- a real <a href="/cv.txt" download>, this just records the click;
+    // the browser handles the actual download natively, no Blob needed.
     if (cvDownload) {
       cvDownload.addEventListener('click', function () {
         track('cv_download');
-        var data = window.__CV_DATA__ || { cvEarly: [], cvRest: [], skills: [] };
-        var lines = [
-          'MORTEN HOUMØLLER NYGAARD',
-          'Senior Software Engineer @ Webbook',
-          'https://mortz.dk  |  https://github.com/mortzdk/  |  https://www.linkedin.com/in/morten-n-01a124b6/',
-          '',
-          'TIMELINE',
-          '--------'
-        ];
-        [].concat(data.cvEarly, data.cvRest).forEach(function (c) {
-          lines.push(c.year.padEnd(14) + ' [' + c.kind + '] ' + c.text);
-          if (c.tags && c.tags.length) {
-            lines.push(''.padEnd(14) + ' ' + c.tags.join(', '));
-          }
-        });
-        lines.push('', 'SKILLS', '------', data.skills.join(', '));
-        var text = lines.join('\n');
-
-        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'cv.txt';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
       });
     }
 

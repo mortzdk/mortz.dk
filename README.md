@@ -35,11 +35,20 @@ scripts, not a test framework.
 
 The server deploys with a plain `git pull`. A `post-merge` git hook
 (`deploy/git-hooks/post-merge`) then runs `bin/record-deploy.sh`
-automatically, which stamps `var/last-deployed.txt` with the current time —
-that value is what the `?v=` cache-busting query string on every static
-asset is keyed off, so a deploy always serves its own assets, never a
-browser-cached older version. Enable the hook once per clone (git hooks
-live outside `.git/`'s tracked content, so this is a one-time step, not
+automatically, which:
+
+- stamps `var/last-deployed.txt` with the current time — that value is
+  what the `?v=` cache-busting query string on every static asset is keyed
+  off, so a deploy always serves its own assets, never a browser-cached
+  older version;
+- regenerates `public/cv.txt` (`bin/generate-cv-txt.php`) and
+  `public/sitemap.xml` (`bin/generate-sitemap.php`) from the same data the
+  page itself renders from, so neither one can drift out of sync or go
+  stale. Both files are gitignored for exactly that reason — they're
+  build output, not source.
+
+Enable the hook once per clone (git hooks live outside `.git/`'s tracked
+content, so this is a one-time step, not
 something `git pull` carries automatically on its own):
 
 ```sh

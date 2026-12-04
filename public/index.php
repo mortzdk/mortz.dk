@@ -68,11 +68,12 @@ try {
   "name": "Morten Houmøller Nygaard",
   "url": "https://mortz.dk/",
   "jobTitle": "Senior Software Engineer",
-  "worksFor": {"@type": "Organization", "name": "Webbook"},
+  "worksFor": {"@type": "Organization", "name": "Webbook", "url": "https://webbook.dk/"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Aarhus University"},
   "sameAs": [
     "https://github.com/mortzdk/",
-    "https://www.linkedin.com/in/morten-n-01a124b6/"
+    "https://www.linkedin.com/in/morten-n-01a124b6/",
+    "https://news.ycombinator.com/user?id=mortz"
   ]
 }
 </script>
@@ -125,7 +126,7 @@ try {
       <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="https://github.com/mortzdk/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
         <a href="https://www.linkedin.com/in/morten-n-01a124b6/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">LinkedIn</a>
-        <a href="https://news.ycombinator.com/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
+        <a href="https://news.ycombinator.com/user?id=mortz" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
       </div>
     </div>
   </section>
@@ -136,7 +137,7 @@ try {
       <h2 class="visually-hidden">Curriculum vitae</h2>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
         <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ cat cv.txt</div>
-        <button class="no-print" id="cv-download" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">↓ download cv.txt</button>
+        <a class="no-print" id="cv-download" href="/cv.txt" download style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">↓ download cv.txt</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div style="position:relative;margin-top:28px">
@@ -339,10 +340,6 @@ try {
     </div>
   </footer>
 </div>
-<script>window.__CV_DATA__ = <?= json_encode(
-  ['cvEarly' => cv_early(), 'cvRest' => cv_rest(), 'skills' => skills()],
-  JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-) ?>;</script>
 <script src="/assets/site.js?v=<?= h($lastDeployed) ?>" defer></script>
 <script src="/assets/analytics.js?v=<?= h($lastDeployed) ?>" defer></script>
 </body>

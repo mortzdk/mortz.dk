@@ -12,6 +12,8 @@ assert(str_contains($html, 'id="bio"'));
 assert(str_contains($html, 'id="contact"'));
 assert(substr_count($html, 'class="card cv-row') === 12); // 3 cvEarly + 9 cvRest
 assert(str_contains($html, '<link rel="icon" href="/favicon.ico">')); // SEO tools probe this path directly, not just the <link> tags
+assert(str_contains($html, 'href="https://news.ycombinator.com/user?id=mortz"')); // an actual profile, not just the HN homepage
+assert(str_contains($html, '<a class="no-print" id="cv-download" href="/cv.txt" download')); // real file, works without JS
 
 // I2: failed-submission POST must land back on the contact section, not the page top.
 assert(str_contains($html, 'action="/contact.php#contact"'));
