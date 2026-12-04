@@ -16,9 +16,38 @@ function handle_track_request(string $rawBody, string $ua, string $ip, callable 
         return ['ok' => false];
     }
 
-    $logEvent($decoded['event'], $decoded);
+    // No allow-list/sanitization here previously let a client-controlled event name or free-text
+    // detail field (tz, connection, viewport, dpr, lang, ...) carry embedded control characters —
+    // including a literal \n inside a JSON string — straight through to storage. The weekly digest
+    // later prints these raw as plain-text lines (format_counts() in src/analytics/digest.php), so an
+    // embedded newline could fabricate fake extra lines/sections in the email. Reject anything but a
+    // simple event name, and strip control characters from every string value before it's stored.
+    if (!preg_match('/^[a-z][a-z0-9_]{0,63}$/', $decoded['event'])) {
+        return ['ok' => false];
+    }
+
+    $logEvent($decoded['event'], sanitize_detail($decoded));
 
     return ['ok' => true];
+}
+
+// Strips control characters (byte < 0x20, which includes \r and \n) from every string value in the
+// decoded detail body and caps each string's length at 128 bytes. Applied recursively one level deep —
+// the detail blob here is a flat associative array of scalars, but a nested array/object is sanitized
+// defensively too rather than skipped outright.
+function sanitize_detail(array $decoded): array
+{
+    $sanitized = [];
+    foreach ($decoded as $key => $value) {
+        if (is_string($value)) {
+            $sanitized[$key] = substr((string) preg_replace('/[\x00-\x1F]/', '', $value), 0, 128);
+        } elseif (is_array($value)) {
+            $sanitized[$key] = sanitize_detail($value);
+        } else {
+            $sanitized[$key] = $value;
+        }
+    }
+    return $sanitized;
 }
 
 // Only runs when this file is the actual HTTP entry point, not when `require`d by tests.
