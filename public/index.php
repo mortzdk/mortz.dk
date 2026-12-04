@@ -1,0 +1,275 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/view/helpers.php';
+require_once __DIR__ . '/../src/data/cv.php';
+require_once __DIR__ . '/../src/data/skills.php';
+require_once __DIR__ . '/../src/data/homelab.php';
+require_once __DIR__ . '/../src/data/repos.php';
+
+$experienceYears = experience_years();
+$copyrightYear = copyright_year();
+$lastDeployed = last_deployed_date();
+$uptimeText = homelab_uptime_text();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morten Houmøller Nygaard — Senior Software Engineer at Webbook</title>
+<meta name="description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
+<link rel="canonical" href="https://mortz.dk/">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morten Houmøller Nygaard — Senior Software Engineer at Webbook">
+<meta property="og:description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
+<meta property="og:url" content="https://mortz.dk/">
+<meta property="og:image" content="https://mortz.dk/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morten Houmøller Nygaard — Senior Software Engineer at Webbook">
+<meta name="twitter:description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
+<meta name="twitter:image" content="https://mortz.dk/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Morten Houmøller Nygaard",
+  "url": "https://mortz.dk/",
+  "jobTitle": "Senior Software Engineer",
+  "worksFor": {"@type": "Organization", "name": "Webbook"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Aarhus University"},
+  "sameAs": [
+    "https://github.com/mortzdk/",
+    "https://www.linkedin.com/in/morten-n-01a124b6/"
+  ]
+}
+</script>
+<!-- Task 4: insert <link rel="stylesheet" href="/assets/style.css"> here -->
+</head>
+<body>
+<div data-theme="dark" tabindex="0" style="width:100%;min-height:100vh;box-sizing:border-box;outline:none">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div aria-live="polite" aria-atomic="true" class="visually-hidden" id="theme-announcement">Dark mode enabled</div>
+  <header style="border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:64px">
+      <a href="#top" style="font-weight:700;color:var(--text);font-size:16px">~/mortz<span style="color:var(--accent)">.dk</span></a>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav class="nav-links" id="site-nav">
+          <a href="#bio">bio</a>
+          <a href="#skills">skills</a>
+          <a href="#cv">cv</a>
+          <a href="#projects">projects</a>
+          <a href="#homelab">homelab</a>
+          <a href="#contact">contact</a>
+        </nav>
+        <button id="theme-toggle" aria-label="Toggle light and dark mode" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);cursor:pointer;font-family:inherit;font-size:12px">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <span id="top" class="anchor-mark" aria-hidden="true"></span>
+  <section class="hero" style="padding:96px 0 64px">
+    <div class="container">
+      <div class="prompt" style="color:var(--accent);font-size:14px;margin-bottom:12px">$ whoami</div>
+      <h1 class="hero-title" style="margin:0 0 8px;font-size:40px;line-height:1.2;color:var(--text)">Morten Houmøller Nygaard</h1>
+      <div style="margin:0 0 20px;font-size:17px;color:var(--amber)">Senior Software Engineer @ Webbook</div>
+      <div style="margin:0 0 20px;font-size:13px;color:var(--text-secondary)"><?= h((string) $experienceYears) ?>+ years of professional software engineering experience</div>
+      <span id="bio" class="anchor-mark" aria-hidden="true"></span>
+      <p style="margin:0 0 24px;font-size:16px;line-height:1.7;color:var(--text-secondary);max-width:620px">
+        I build backend systems — these days with a growing focus on systems administration and
+        security. I'm a daily user of AI (Claude, Gemini, Mistral) for both work and personal tasks.
+        Since the 2026/2027 season I've been coaching my two kids' handball teams (U5/U6 and
+        U7/U8), and I plan on sticking with it. In my spare time I enjoy working on my open source projects. I'm also a sports fan
+        through and through — football, handball and padel, and I'll happily watch just about
+        anything — though a second ACL operation has retired me from football and handball, so
+        these days it's padel when I get the chance. I also enjoy playing chess, and I'm an eager Hacker News reader.
+      </p>
+      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://github.com/mortzdk/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
+        <a href="https://www.linkedin.com/in/morten-n-01a124b6/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">LinkedIn</a>
+        <a href="https://news.ycombinator.com/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
+      </div>
+    </div>
+  </section>
+
+  <span id="cv" class="anchor-mark" aria-hidden="true"></span>
+  <section style="padding:32px 0 64px">
+    <div class="container">
+      <h2 class="visually-hidden">Curriculum vitae</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ cat cv.txt</div>
+        <button class="no-print" id="cv-download" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">↓ download cv.txt</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;margin-top:28px">
+          <div class="thread-label" style="position:absolute;right:0;top:-24px;font-size:11px;color:var(--thread);white-space:nowrap">↓ Self-taught programming — PHP, HTML, JavaScript, CSS</div>
+          <div class="thread-line" style="position:absolute;right:-16px;top:4px;bottom:4px;width:2px;background:var(--thread);border-radius:1px"></div>
+          <div class="thread-arrow" style="position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:8px solid var(--thread)"></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <?php foreach (cv_early() as $c): $kind = h($c['kind']); ?>
+            <div class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
+              <span style="color:var(--amber);font-size:13px;flex-shrink:0;min-width:84px"><?= h($c['year']) ?></span>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+                  <div style="font-size:14px;color:var(--text);line-height:1.6"><?= h($c['text']) ?></div>
+                  <span class="kind-badge kind-<?= $kind ?>"><?= $kind ?></span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <?php foreach ($c['tags'] as $t): ?>
+                  <span class="tag"><?= h($t) ?></span>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <?php foreach (cv_rest() as $c): $kind = h($c['kind']); ?>
+        <div class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
+          <span style="color:var(--amber);font-size:13px;flex-shrink:0;min-width:84px"><?= h($c['year']) ?></span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <div style="font-size:14px;color:var(--text);line-height:1.6"><?= h($c['text']) ?></div>
+              <span class="kind-badge kind-<?= $kind ?>"><?= $kind ?></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <?php foreach ($c['tags'] as $t): ?>
+              <span class="tag"><?= h($t) ?></span>
+              <?php endforeach; ?>
+            </div>
+            <?php if (!empty($c['links'])): ?>
+            <div style="display:flex;gap:16px;margin-top:8px">
+              <?php foreach ($c['links'] as $l): ?>
+              <a href="<?= h($l['url']) ?>" style="font-size:12px"><?= h($l['label']) ?></a>
+              <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+          </div>
+        </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <span id="skills" class="anchor-mark" aria-hidden="true"></span>
+  <section style="padding:32px 0 64px">
+    <div class="container">
+      <h2 class="visually-hidden">Skills</h2>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">$ cat skills.txt</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <?php foreach (skills() as $s): ?>
+        <span class="tag"><?= h($s) ?></span>
+        <?php endforeach; ?>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;max-width:640px">
+        <?php foreach (skill_notes() as $s): ?>
+        <div style="font-size:14px;line-height:1.7">
+          <span style="color:var(--accent);font-weight:600"><?= h($s['name']) ?></span>
+          <span style="color:var(--text-secondary)"> — <?= h($s['comment']) ?></span>
+          <div style="display:flex;gap:14px;margin-top:4px">
+            <?php foreach ($s['links'] as $l): ?>
+            <a href="<?= h($l['url']) ?>" style="font-size:12px"><?= h($l['label']) ?></a>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <span id="projects" class="anchor-mark" aria-hidden="true"></span>
+  <section style="padding:32px 0 64px">
+    <div class="container">
+      <h2 class="visually-hidden">Projects</h2>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">$ ls ~/github --sort=recent</div>
+      <div style="color:var(--text-secondary);font-size:12px;margin-bottom:16px">Real repos, wired in by hand for now — live via the GitHub API once this ships. Fork links go straight to GitHub.</div>
+      <div class="scrollbox" style="display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding-right:8px">
+        <?php foreach (repos() as $r): ?>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+            <span style="font-size:16px;font-weight:600;color:var(--text)"><?= h($r['name']) ?></span>
+            <?php if ($r['lang'] !== ''): ?>
+            <span class="tag" style="padding:3px 9px;font-size:11px"><?= h($r['lang']) ?></span>
+            <?php endif; ?>
+          </div>
+          <p style="margin:8px 0 12px;color:var(--text-secondary);font-size:14px;line-height:1.6"><?= h($r['desc']) ?></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="<?= h($r['url']) ?>" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Visit →</a>
+            <a href="<?= h($r['forkUrl']) ?>" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Fork</a>
+          </div>
+        </div>
+        <?php endforeach; ?>
+      </div>
+      <div style="margin-top:14px">
+        <a href="https://github.com/mortzdk/" style="font-size:13px">See all repositories on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <span id="homelab" class="anchor-mark" aria-hidden="true"></span>
+  <section style="padding:32px 0 64px">
+    <div class="container">
+      <h2 class="visually-hidden">Homelab</h2>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:16px">$ systemctl status homelab</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:var(--text-secondary)">
+        <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+        <span><?= h($uptimeText) ?></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <?php foreach (homelab() as $hl): ?>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:16px;color:var(--text)"><?= h($hl['title']) ?></h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7"><?= h($hl['desc']) ?></p>
+        </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <span id="contact" class="anchor-mark" aria-hidden="true"></span>
+  <section style="padding:32px 0 80px">
+    <div class="container">
+      <h2 class="visually-hidden">Contact</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ mail <a href="mailto:contact@mortz.dk">contact@mortz.dk</a></div>
+        <button class="no-print" id="copy-email" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">copy email</button>
+      </div>
+      <form class="no-print" method="post" action="/contact.php" style="display:flex;flex-direction:column;gap:14px;max-width:480px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="t-name" style="font-size:12px;color:var(--text-secondary)">name</label>
+          <input id="t-name" name="name" type="text" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="t-email" style="font-size:12px;color:var(--text-secondary)">email</label>
+          <input id="t-email" name="email" type="email" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="t-msg" style="font-size:12px;color:var(--text-secondary)">message</label>
+          <textarea id="t-msg" name="message" rows="4" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;resize:vertical"></textarea>
+        </div>
+        <button type="submit" style="align-self:flex-start;padding:10px 20px;background:var(--accent);border:none;border-radius:6px;color:var(--btn-text);font-weight:700;font-family:inherit;cursor:pointer">send</button>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border);padding:24px 0">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--text-secondary)">
+      <span>© <?= h((string) $copyrightYear) ?> Morten Houmøller Nygaard</span>
+      <span>Last deployed <?= h($lastDeployed) ?></span>
+      <span>mortz.dk</span>
+    </div>
+  </footer>
+</div>
+<!-- Task 4: insert site.js <script> tag(s) here -->
+</body>
+</html>
