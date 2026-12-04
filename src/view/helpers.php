@@ -43,3 +43,26 @@ function homelab_uptime_text(?string $procUptimePath = '/proc/uptime'): string
 
     return "mail.mortz.dk — up {$days} days";
 }
+
+function homelab_fuzzer_status(?callable $psLookup = null): string
+{
+    $psLookup ??= static fn (): string => (string) @shell_exec(
+        "pgrep -af '/home/morten/onion-fuzz/bin/fuzz_' 2>/dev/null"
+    );
+
+    $output = (string) $psLookup();
+    foreach (explode("\n", $output) as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+
+        [, $binaryPath] = array_pad(explode(' ', $line, 3), 2, '');
+        $binary = basename((string) $binaryPath);
+        if (str_starts_with($binary, 'fuzz_')) {
+            return 'running fuzzer: ' . substr($binary, strlen('fuzz_'));
+        }
+    }
+
+    return 'fuzzer — idle';
+}

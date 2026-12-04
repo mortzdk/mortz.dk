@@ -15,6 +15,7 @@ $experienceYears = experience_years();
 $copyrightYear = copyright_year();
 $lastDeployed = last_deployed_date();
 $uptimeText = homelab_uptime_text();
+$fuzzerStatus = homelab_fuzzer_status();
 $contactValues = $contactValues ?? ['name' => '', 'email' => '', 'message' => ''];
 $contactErrors = $contactErrors ?? [];
 
@@ -266,6 +267,12 @@ try {
         <div class="card">
           <h3 style="margin:0 0 8px;font-size:16px;color:var(--text)"><?= h($hl['title']) ?></h3>
           <p style="margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7"><?= h($hl['desc']) ?></p>
+          <?php if ($hl['title'] === 'Onion project fuzzer'): ?>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--text-secondary)">
+            <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:<?= str_starts_with($fuzzerStatus, 'running') ? 'var(--accent)' : 'var(--text-secondary)' ?>"></span>
+            <span><?= h($fuzzerStatus) ?></span>
+          </div>
+          <?php endif; ?>
         </div>
         <?php endforeach; ?>
       </div>
