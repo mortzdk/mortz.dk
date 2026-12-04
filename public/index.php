@@ -48,8 +48,6 @@ try {
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=<?= h($lastDeployed) ?>">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=<?= h($lastDeployed) ?>">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=<?= h($lastDeployed) ?>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Morten Houmøller Nygaard — Senior Software Engineer at Webbook">
 <meta property="og:description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
@@ -132,21 +130,21 @@ try {
   </section>
 
   <span id="cv" class="anchor-mark" aria-hidden="true"></span>
-  <section style="padding:32px 0 64px">
+  <section aria-labelledby="cv-heading" style="padding:32px 0 64px">
     <div class="container">
-      <h2 class="visually-hidden">Curriculum vitae</h2>
+      <h2 class="visually-hidden" id="cv-heading">Curriculum vitae</h2>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
         <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ cat cv.txt</div>
         <a class="no-print" id="cv-download" href="/cv.txt" download style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">↓ download cv.txt</a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="position:relative;margin-top:28px">
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+        <li style="position:relative;margin-top:28px">
           <div class="thread-label" style="position:absolute;right:0;top:-24px;font-size:11px;color:var(--thread);white-space:nowrap">↓ Self-taught programming — PHP, HTML, JavaScript, CSS</div>
           <div class="thread-line" style="position:absolute;right:-16px;top:4px;bottom:4px;width:2px;background:var(--thread);border-radius:1px"></div>
           <div class="thread-arrow" style="position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:8px solid var(--thread)"></div>
-          <div style="display:flex;flex-direction:column;gap:12px">
+          <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
             <?php foreach (cv_early() as $c): $kind = h($c['kind']); ?>
-            <div class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
+            <li class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
               <span style="color:var(--amber);font-size:13px;flex-shrink:0;min-width:84px"><?= h($c['year']) ?></span>
               <div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
@@ -159,12 +157,12 @@ try {
                   <?php endforeach; ?>
                 </div>
               </div>
-            </div>
+            </li>
             <?php endforeach; ?>
-          </div>
-        </div>
+          </ol>
+        </li>
         <?php foreach (cv_rest() as $c): $kind = h($c['kind']); ?>
-        <div class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
+        <li class="card cv-row kind-<?= $kind ?>" style="display:flex;gap:16px;align-items:flex-start">
           <span style="color:var(--amber);font-size:13px;flex-shrink:0;min-width:84px"><?= h($c['year']) ?></span>
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
@@ -184,22 +182,22 @@ try {
             </div>
             <?php endif; ?>
           </div>
-        </div>
+        </li>
         <?php endforeach; ?>
-      </div>
+      </ol>
     </div>
   </section>
 
   <span id="skills" class="anchor-mark" aria-hidden="true"></span>
-  <section style="padding:32px 0 64px">
+  <section aria-labelledby="skills-heading" style="padding:32px 0 64px">
     <div class="container">
-      <h2 class="visually-hidden">Skills</h2>
+      <h2 class="visually-hidden" id="skills-heading">Skills</h2>
       <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">$ cat skills.txt</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <ul style="display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0">
         <?php foreach (skills() as $s): ?>
-        <span class="tag"><?= h($s) ?></span>
+        <li class="tag"><?= h($s) ?></li>
         <?php endforeach; ?>
-      </div>
+      </ul>
       <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;max-width:640px">
         <?php foreach (skill_notes() as $s): ?>
         <div style="font-size:14px;line-height:1.7">
@@ -217,16 +215,16 @@ try {
   </section>
 
   <span id="projects" class="anchor-mark" aria-hidden="true"></span>
-  <section style="padding:32px 0 64px">
+  <section aria-labelledby="projects-heading" style="padding:32px 0 64px">
     <div class="container">
-      <h2 class="visually-hidden">Projects</h2>
+      <h2 class="visually-hidden" id="projects-heading">Projects</h2>
       <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">$ ls ~/github --sort=stars</div>
       <div style="color:var(--text-secondary);font-size:12px;margin-bottom:16px">Live from the GitHub API, refreshed every few hours. Fork links go straight to GitHub.</div>
       <div class="scrollbox" style="display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding-right:8px">
         <?php foreach (repos() as $r): ?>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-            <span style="font-size:16px;font-weight:600;color:var(--text)"><?= h($r['name']) ?></span>
+            <h3 style="margin:0;font-size:16px;font-weight:600;color:var(--text)"><?= h($r['name']) ?></h3>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <a href="<?= h($r['url'] . '/stargazers') ?>" aria-label="<?= (int) $r['stars'] ?> stars" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)">
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
@@ -256,9 +254,9 @@ try {
   </section>
 
   <span id="homelab" class="anchor-mark" aria-hidden="true"></span>
-  <section style="padding:32px 0 64px">
+  <section aria-labelledby="homelab-heading" style="padding:32px 0 64px">
     <div class="container">
-      <h2 class="visually-hidden">Homelab</h2>
+      <h2 class="visually-hidden" id="homelab-heading">Homelab</h2>
       <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:16px">$ systemctl status homelab</div>
       <?php
       $homelabStatus = [
@@ -291,9 +289,9 @@ try {
   </section>
 
   <span id="contact" class="anchor-mark" aria-hidden="true"></span>
-  <section style="padding:32px 0 80px">
+  <section aria-labelledby="contact-heading" style="padding:32px 0 80px">
     <div class="container">
-      <h2 class="visually-hidden">Contact</h2>
+      <h2 class="visually-hidden" id="contact-heading">Contact</h2>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
         <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ mail <a href="mailto:contact@mortz.dk">contact@mortz.dk</a></div>
         <button class="no-print" id="copy-email" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">copy email</button>
