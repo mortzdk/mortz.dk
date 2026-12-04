@@ -10,8 +10,14 @@ function fetch_repos(callable $httpGet, string $username = 'mortzdk'): array {
     }
 
     $decoded = json_decode($body, true);
-    if (!is_array($decoded)) {
+    if (!is_array($decoded) || !array_is_list($decoded)) {
         throw new RuntimeException("GitHub repo response for {$username} is not a JSON array");
+    }
+    foreach ($decoded as $r) {
+        if (!is_array($r) || !isset($r['full_name'], $r['html_url'])
+            || !is_string($r['full_name']) || !is_string($r['html_url'])) {
+            throw new RuntimeException("GitHub repo response for {$username} is not a JSON array");
+        }
     }
 
     usort($decoded, fn(array $a, array $b): int => strcmp((string) ($b['pushed_at'] ?? ''), (string) ($a['pushed_at'] ?? '')));
