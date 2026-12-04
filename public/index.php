@@ -22,18 +22,22 @@ $contactErrors = $contactErrors ?? [];
 <title>Morten Houmøller Nygaard — Senior Software Engineer at Webbook</title>
 <meta name="description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
 <link rel="canonical" href="https://mortz.dk/">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=<?= h($lastDeployed) ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=<?= h($lastDeployed) ?>">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=<?= h($lastDeployed) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Morten Houmøller Nygaard — Senior Software Engineer at Webbook">
 <meta property="og:description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
 <meta property="og:url" content="https://mortz.dk/">
-<meta property="og:image" content="https://mortz.dk/og-image.png">
+<meta property="og:image" content="https://mortz.dk/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Morten Houmøller Nygaard — Senior Software Engineer at Webbook">
 <meta name="twitter:description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
-<meta name="twitter:image" content="https://mortz.dk/og-image.png">
+<meta name="twitter:image" content="https://mortz.dk/assets/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
