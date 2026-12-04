@@ -81,6 +81,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .nav-links.open{display:flex}
   .nav-links a{padding:10px 0;border-bottom:1px solid var(--border)}
   .nav-links a:last-of-type{border-bottom:none}
+  .footer-row{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media (max-width:600px){
   .hero{padding:64px 0 40px}
@@ -88,7 +89,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 @media (max-width:620px){
   .cv-row{flex-direction:column;gap:6px}
-  .footer-row{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media (max-width:640px){
   .thread-line,.thread-arrow{display:none!important}
