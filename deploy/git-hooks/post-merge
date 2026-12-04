@@ -1,0 +1,9 @@
+#!/bin/sh
+# Installed once per clone with: git config core.hooksPath deploy/git-hooks
+#
+# post-merge fires after a successful `git merge` -- which includes the merge
+# step of `git pull` -- so this keeps var/last-deployed.txt (and therefore the
+# ?v= cache-busting query string on style.css/site.js/analytics.js) in sync
+# with what's actually deployed, without a separate manual step to forget.
+set -eu
+exec bin/record-deploy.sh
