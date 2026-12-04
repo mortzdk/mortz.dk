@@ -88,6 +88,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 @media (max-width:620px){
   .cv-row{flex-direction:column;gap:6px}
+  .footer-row{flex-direction:column;align-items:flex-start;gap:6px}
 }
 @media (max-width:640px){
   .thread-line,.thread-arrow{display:none!important}

@@ -331,7 +331,7 @@ try {
   </main>
 
   <footer style="border-top:1px solid var(--border);padding:24px 0">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--text-secondary)">
+    <div class="container footer-row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--text-secondary)">
       <span>© <?= h((string) $copyrightYear) ?> Morten Houmøller Nygaard</span>
       <span>Last deployed <?= h($lastDeployed) ?></span>
       <span>mortz.dk</span>
