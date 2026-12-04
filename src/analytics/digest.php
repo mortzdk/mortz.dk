@@ -56,11 +56,11 @@ function build_digest(PDO $pdo, DateTimeImmutable $from, DateTimeImmutable $to):
     $lines = array_merge($lines, format_counts(top_counts($pdo, 'events', 'event_name', $range, 10)));
     $lines[] = '';
 
-    $lines[] = 'Timezones:';
+    $lines[] = 'Timezones (from client-reported pageviews):';
     $lines = array_merge($lines, format_counts(pageview_detail_counts($pdo, 'tz', $range, 10)));
     $lines[] = '';
 
-    $lines[] = 'Connection types:';
+    $lines[] = 'Connection types (from client-reported pageviews):';
     $lines = array_merge($lines, format_counts(pageview_detail_counts($pdo, 'connection', $range, 10)));
 
     return implode("\n", $lines) . "\n";
