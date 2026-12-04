@@ -1,0 +1,9 @@
+[Unit]
+Description=mortz.dk analytics weekly digest
+
+[Service]
+Type=oneshot
+User=morten
+Environment=ANALYTICS_DB_DSN=mysql:host=127.0.0.1;dbname=analytics
+EnvironmentFile=/usr/share/webapps/mortz.dk/.env
+ExecStart=/usr/bin/php /usr/share/webapps/mortz.dk/bin/analytics-digest.php
