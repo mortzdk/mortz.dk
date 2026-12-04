@@ -17,10 +17,22 @@ $pdo->exec("INSERT INTO hits (ts, path, query, referrer_host, referrer_path, ua_
     ('2026-12-03 12:00:00', '/cv', '', NULL, NULL, 'x', 'Chrome', '131', 'Windows', 'desktop', 'en-US', 'h2')");
 $pdo->exec("INSERT INTO events (ts, path, event_name, visitor_hash) VALUES ('2026-12-03 10:05:00', '/', 'cv_download', 'h1')");
 
+$pageviewDetail1 = json_encode(['event' => 'pageview', 'path' => '/', 'tz' => 'Europe/Copenhagen', 'connection' => '4g']);
+$pageviewDetail2 = json_encode(['event' => 'pageview', 'path' => '/', 'tz' => 'Europe/Copenhagen', 'connection' => 'wifi']);
+$pageviewDetail3 = json_encode(['event' => 'pageview', 'path' => '/cv', 'tz' => 'America/New_York', 'connection' => '4g']);
+$stmt = $pdo->prepare('INSERT INTO events (ts, path, event_name, visitor_hash, detail) VALUES (:ts, :path, :event_name, :visitor_hash, :detail)');
+$stmt->execute(['ts' => '2026-12-03 10:01:00', 'path' => '/', 'event_name' => 'pageview', 'visitor_hash' => 'h1', 'detail' => $pageviewDetail1]);
+$stmt->execute(['ts' => '2026-12-03 11:01:00', 'path' => '/', 'event_name' => 'pageview', 'visitor_hash' => 'h1', 'detail' => $pageviewDetail2]);
+$stmt->execute(['ts' => '2026-12-03 12:01:00', 'path' => '/cv', 'event_name' => 'pageview', 'visitor_hash' => 'h2', 'detail' => $pageviewDetail3]);
+
 $digest = build_digest($pdo, new DateTimeImmutable('2026-12-01'), new DateTimeImmutable('2026-12-08'));
 assert(str_contains($digest, '3 pageviews'));
 assert(str_contains($digest, '2 unique visitors')); // h1, h2
 assert(str_contains($digest, 'news.ycombinator.com'));
 assert(str_contains($digest, 'cv_download: 1'));
+assert(str_contains($digest, 'Europe/Copenhagen: 2'));
+assert(str_contains($digest, 'America/New_York: 1'));
+assert(str_contains($digest, '4g: 2'));
+assert(str_contains($digest, 'wifi: 1'));
 
 echo "analytics_digest_test: all assertions passed\n";

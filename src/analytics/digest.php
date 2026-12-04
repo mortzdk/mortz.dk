@@ -49,6 +49,14 @@ function build_digest(PDO $pdo, DateTimeImmutable $from, DateTimeImmutable $to):
 
     $lines[] = 'Events:';
     $lines = array_merge($lines, format_counts(top_counts($pdo, 'events', 'event_name', $range, 10)));
+    $lines[] = '';
+
+    $lines[] = 'Timezones:';
+    $lines = array_merge($lines, format_counts(pageview_detail_counts($pdo, 'tz', $range, 10)));
+    $lines[] = '';
+
+    $lines[] = 'Connection types:';
+    $lines = array_merge($lines, format_counts(pageview_detail_counts($pdo, 'connection', $range, 10)));
 
     return implode("\n", $lines) . "\n";
 }
@@ -68,6 +76,33 @@ function top_counts(PDO $pdo, string $table, string $column, array $range, int $
     $stmt = $pdo->prepare($sql);
     $stmt->execute($range);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Top-N counts of a field inside `pageview` events' JSON `detail` blob (e.g. "tz", "connection") --
+// not a real column, so this decodes each row in PHP rather than a SQL GROUP BY. A row with no
+// detail, invalid JSON, or a missing/non-string field is tallied under "unknown" rather than skipped,
+// so a decode failure never silently drops a pageview from the total.
+function pageview_detail_counts(PDO $pdo, string $field, array $range, int $limit): array {
+    $stmt = $pdo->prepare(
+        "SELECT detail FROM events WHERE event_name = 'pageview' AND ts >= :from AND ts < :to"
+    );
+    $stmt->execute($range);
+
+    $counts = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $detail) {
+        $decoded = is_string($detail) ? json_decode($detail, true) : null;
+        $value = is_array($decoded) && is_string($decoded[$field] ?? null) ? $decoded[$field] : 'unknown';
+        $counts[$value] = ($counts[$value] ?? 0) + 1;
+    }
+
+    arsort($counts);
+    $top = array_slice($counts, 0, $limit, true);
+
+    $rows = [];
+    foreach ($top as $label => $n) {
+        $rows[] = ['label' => $label, 'n' => $n];
+    }
+    return $rows;
 }
 
 // Formats top_counts() rows as "  label: n" lines (falls back to "(none)" for a NULL label).
