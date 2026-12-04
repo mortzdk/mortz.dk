@@ -1,0 +1,26 @@
+<?php
+// tests/github_fetch_test.php
+require __DIR__ . '/../src/github/fetch.php';
+
+$fixture = json_encode([
+    ['full_name' => 'mortzdk/Websocket', 'description' => 'A WebSocket server in C.', 'language' => 'C',
+     'html_url' => 'https://github.com/mortzdk/Websocket', 'pushed_at' => '2026-11-01T00:00:00Z'],
+    ['full_name' => 'mortzdk/heavy-hitters', 'description' => 'Thesis code.', 'language' => null,
+     'html_url' => 'https://github.com/mortzdk/heavy-hitters', 'pushed_at' => '2024-01-01T00:00:00Z'],
+]);
+$fakeHttpGet = fn(string $url): string => $fixture;
+
+$repos = fetch_repos($fakeHttpGet, 'mortzdk');
+assert(count($repos) === 2);
+assert($repos[0]['name'] === 'Websocket'); // most recently pushed first
+assert($repos[0]['lang'] === 'C');
+assert($repos[0]['url'] === 'https://github.com/mortzdk/Websocket');
+assert($repos[0]['forkUrl'] === 'https://github.com/mortzdk/Websocket/fork');
+assert($repos[1]['lang'] === ''); // null language -> empty string, never "null"
+
+$failingHttpGet = fn(string $url): bool => false;
+$threw = false;
+try { fetch_repos($failingHttpGet, 'mortzdk'); } catch (RuntimeException $e) { $threw = true; }
+assert($threw);
+
+echo "github_fetch_test: all assertions passed\n";
