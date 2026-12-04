@@ -1,8 +1,16 @@
 <?php
 declare(strict_types=1);
 
-// Static placeholder. A later task replaces this body to read a live cache; keep the same return shape.
-function repos(): array {
+// Reads the GitHub repo cache written by bin/refresh-github-cache.php. Falls back to the static
+// placeholder list when the cache file is missing, unreadable, malformed, or not a JSON array.
+function repos(string $cachePath = __DIR__ . '/../../var/github-cache.json'): array {
+    if (is_file($cachePath) && is_readable($cachePath)) {
+        $decoded = json_decode((string) file_get_contents($cachePath), true);
+        if (is_array($decoded) && array_is_list($decoded)) {
+            return $decoded;
+        }
+    }
+
     return [
         ['name' => 'Websocket', 'desc' => 'A WebSocket server written in C, built originally to learn the language and maintained through several iterations since.', 'lang' => 'C', 'url' => 'https://github.com/mortzdk/Websocket', 'forkUrl' => 'https://github.com/mortzdk/Websocket/fork'],
         ['name' => 'jsCache', 'desc' => 'A pre-React era JavaScript library polyfilling client-side caching behaviour across browsers.', 'lang' => 'JavaScript', 'url' => 'https://github.com/mortzdk/jsCache', 'forkUrl' => 'https://github.com/mortzdk/jsCache/fork'],

@@ -18,3 +18,28 @@ foreach (repos() as $r) {
 }
 
 echo "data_test: all assertions passed\n";
+
+// repos() reads the cache file when present
+file_put_contents('/tmp/test-github-cache.json', json_encode([
+    ['name' => 'Foo', 'desc' => 'bar', 'lang' => 'Go', 'url' => 'https://x', 'forkUrl' => 'https://x/fork'],
+]));
+$fromCache = repos('/tmp/test-github-cache.json');
+assert(count($fromCache) === 1 && $fromCache[0]['name'] === 'Foo');
+unlink('/tmp/test-github-cache.json');
+
+$fallback = repos('/nonexistent/github-cache.json');
+assert(count($fallback) === 4); // the original static placeholder list
+
+// a cache file that exists but is malformed falls back to the static list
+file_put_contents('/tmp/test-github-cache-malformed.json', '{"name": "Foo", this is not json');
+$malformed = repos('/tmp/test-github-cache-malformed.json');
+assert(count($malformed) === 4);
+unlink('/tmp/test-github-cache-malformed.json');
+
+// valid JSON that is not a list (an object) also falls back to the static list
+file_put_contents('/tmp/test-github-cache-object.json', json_encode(['name' => 'Foo']));
+$notList = repos('/tmp/test-github-cache-object.json');
+assert(count($notList) === 4);
+unlink('/tmp/test-github-cache-object.json');
+
+echo "data_test: cache fallback assertions passed\n";
