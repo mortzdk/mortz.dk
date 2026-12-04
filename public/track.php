@@ -22,7 +22,10 @@ function handle_track_request(string $rawBody, string $ua, string $ip, callable 
     // later prints these raw as plain-text lines (format_counts() in src/analytics/digest.php), so an
     // embedded newline could fabricate fake extra lines/sections in the email. Reject anything but a
     // simple event name, and strip control characters from every string value before it's stored.
-    if (!preg_match('/^[a-z][a-z0-9_]{0,63}$/', $decoded['event'])) {
+    // The D modifier (PCRE_DOLLAR_ENDONLY) is required: without it, `$` matches before a single
+    // trailing newline at the end of the subject, not only at the true end of string — letting
+    // "pageview\n" pass this check and carry an unsanitized newline into event_name/the digest.
+    if (!preg_match('/^[a-z][a-z0-9_]{0,63}$/D', $decoded['event'])) {
         return ['ok' => false];
     }
 

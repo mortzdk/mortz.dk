@@ -21,6 +21,12 @@ $logged = [];
 $injectedEventName = handle_track_request(json_encode(['event' => "pageview\n\nFAKE SECTION\nsomething: 999"]), 'Mozilla/5.0 Test', '203.0.113.5', $fakeLogEvent);
 assert($injectedEventName['ok'] === false && count($logged) === 0);
 
+// a bare trailing newline must also be rejected: PCRE's `$` without the D modifier matches before
+// one trailing newline, so this is a distinct regression case from the multi-line one above
+$logged = [];
+$trailingNewline = handle_track_request(json_encode(['event' => "pageview\n"]), 'Mozilla/5.0 Test', '203.0.113.5', $fakeLogEvent);
+assert($trailingNewline['ok'] === false && count($logged) === 0);
+
 // a valid event name with a detail field containing an embedded newline is accepted, but the newline
 // (and any other control character) must be stripped before it reaches $logEvent's $detail argument
 $logged = [];
