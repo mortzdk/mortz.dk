@@ -41,11 +41,17 @@ automatically, which:
   what the `?v=` cache-busting query string on every static asset is keyed
   off, so a deploy always serves its own assets, never a browser-cached
   older version;
-- regenerates `public/cv.txt` (`bin/generate-cv-txt.php`) and
-  `public/sitemap.xml` (`bin/generate-sitemap.php`) from the same data the
-  page itself renders from, so neither one can drift out of sync or go
-  stale. Both files are gitignored for exactly that reason — they're
-  build output, not source.
+- regenerates `public/cv.txt` (`bin/generate-cv-txt.php`),
+  `public/sitemap.xml` (`bin/generate-sitemap.php`) and `public/resume.json`
+  (`bin/generate-resume-json.php`) from the same data the page itself
+  renders from, so none of them can drift out of sync or go stale;
+- regenerates `public/.well-known/security.txt`
+  (`bin/generate-security-txt.php`) with its `Expires` field pinned to one
+  year after deploy time, so it never goes stale either, as long as deploys
+  happen at least that often.
+
+All four generated files are gitignored — they're build output, not
+source.
 
 Enable the hook once per clone (git hooks live outside `.git/`'s tracked
 content, so this is a one-time step, not

@@ -1,5 +1,8 @@
 /var/
 /.env
-# Generated at deploy time by bin/record-deploy.sh (see bin/generate-cv-txt.php / generate-sitemap.php)
+# Generated at deploy time by bin/record-deploy.sh (see bin/generate-cv-txt.php / generate-sitemap.php
+# / generate-resume-json.php / generate-security-txt.php)
 /public/cv.txt
 /public/sitemap.xml
+/public/resume.json
+/public/.well-known/security.txt
