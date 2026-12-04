@@ -49,7 +49,7 @@ $contactErrors = $contactErrors ?? [];
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=<?= h($lastDeployed) ?>">
 </head>
 <body>
 <div data-theme="dark" tabindex="0" style="width:100%;min-height:100vh;box-sizing:border-box;outline:none">
@@ -301,6 +301,6 @@ $contactErrors = $contactErrors ?? [];
   ['cvEarly' => cv_early(), 'cvRest' => cv_rest(), 'skills' => skills()],
   JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 ) ?>;</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=<?= h($lastDeployed) ?>" defer></script>
 </body>
 </html>
