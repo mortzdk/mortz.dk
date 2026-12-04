@@ -191,7 +191,7 @@ $uptimeText = homelab_uptime_text();
     <div class="container">
       <h2 class="visually-hidden">Projects</h2>
       <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">$ ls ~/github --sort=recent</div>
-      <div style="color:var(--text-secondary);font-size:12px;margin-bottom:16px">Real repos, wired in by hand for now — live via the GitHub API once this ships. Fork links go straight to GitHub.</div>
+      <div style="color:var(--text-secondary);font-size:12px;margin-bottom:16px">Live from the GitHub API, refreshed every few hours. Fork links go straight to GitHub.</div>
       <div class="scrollbox" style="display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding-right:8px">
         <?php foreach (repos() as $r): ?>
         <div class="card">

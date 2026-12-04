@@ -20,6 +20,8 @@ function fetch_repos(callable $httpGet, string $username = 'mortzdk'): array {
         }
     }
 
+    $decoded = array_values(array_filter($decoded, fn(array $r): bool => ($r['fork'] ?? false) !== true));
+
     usort($decoded, fn(array $a, array $b): int => strcmp((string) ($b['pushed_at'] ?? ''), (string) ($a['pushed_at'] ?? '')));
 
     return array_map(function (array $r): array {

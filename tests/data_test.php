@@ -12,8 +12,8 @@ assert(cv_rest()[8]['kind'] === 'job' && str_contains(cv_rest()[8]['text'], 'Web
 assert(count(skills()) === 18);
 assert(count(skill_notes()) === 14);
 assert(count(homelab()) === 2);
-assert(count(repos()) === 4);
-foreach (repos() as $r) {
+assert(count(repos('/nonexistent/github-cache.json')) === 4);
+foreach (repos('/nonexistent/github-cache.json') as $r) {
     assert(isset($r['name'], $r['desc'], $r['lang'], $r['url'], $r['forkUrl']));
 }
 
