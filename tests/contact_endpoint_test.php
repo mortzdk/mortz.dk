@@ -18,4 +18,20 @@ $failMailFn = fn(...$args): bool => false;
 $failed = handle_contact_request(['name'=>'Jane','email'=>'jane@example.com','message'=>'Hi','website'=>''], $failMailFn);
 assert($failed['ok'] === true && $failed['sent'] === false); // validated fine, but delivery failed
 
+// M2: array-shaped POST fields must not reach send_contact_mail or warn.
+$arrayPost = handle_contact_request(['name'=>['x'],'email'=>'jane@example.com','message'=>'Hi','website'=>''], $mailFn);
+assert($arrayPost['ok'] === false && isset($arrayPost['errors']['name']));
+
+// M1/M3: the real HTTP-handling branch (not exercised under CLI SAPI, see guard above) must
+// reject non-POST methods with a 303 redirect to /#contact, and report delivery failure as a
+// 500 (application error), not a 502 (upstream-gateway error). Asserted against the source
+// directly since this branch only runs under a real web SAPI.
+$contactPhpSource = file_get_contents(__DIR__ . '/../public/contact.php');
+assert($contactPhpSource !== false);
+assert(str_contains($contactPhpSource, "\$_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'"));
+assert(str_contains($contactPhpSource, 'http_response_code(303)'));
+assert(str_contains($contactPhpSource, "header('Location: /#contact')"));
+assert(str_contains($contactPhpSource, 'http_response_code(500)'));
+assert(!str_contains($contactPhpSource, 'http_response_code(502)'));
+
 echo "contact_endpoint_test: all assertions passed\n";

@@ -24,9 +24,9 @@ function handle_contact_request(array $post, callable $mailFn): array
 function contact_post_values(array $post): array
 {
     return [
-        'name' => trim((string) ($post['name'] ?? '')),
-        'email' => trim((string) ($post['email'] ?? '')),
-        'message' => trim((string) ($post['message'] ?? '')),
+        'name' => is_string($post['name'] ?? null) ? trim($post['name']) : '',
+        'email' => is_string($post['email'] ?? null) ? trim($post['email']) : '',
+        'message' => is_string($post['message'] ?? null) ? trim($post['message']) : '',
     ];
 }
 
@@ -57,6 +57,12 @@ function contact_render_thank_you(): void
 
 // Only runs when this file is the actual HTTP entry point, not when `require`d by tests.
 if (php_sapi_name() !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'contact.php') {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        http_response_code(303);
+        header('Location: /#contact');
+        exit;
+    }
+
     $result = handle_contact_request($_POST, 'mail');
 
     if ($result['isBot'] === true || ($result['ok'] === true && $result['sent'] === true)) {
@@ -65,7 +71,7 @@ if (php_sapi_name() !== 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') ===
         // Validated fine, but mail delivery failed.
         $contactValues = contact_post_values($_POST);
         $contactErrors = ['_general' => 'Something went wrong sending your message. Please email contact@mortz.dk directly.'];
-        http_response_code(502);
+        http_response_code(500);
         require __DIR__ . '/index.php';
     } else {
         $contactValues = contact_post_values($_POST);

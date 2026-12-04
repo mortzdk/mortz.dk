@@ -255,30 +255,32 @@ $contactErrors = $contactErrors ?? [];
         <div class="prompt" style="color:var(--text-secondary);font-size:13px">$ mail <a href="mailto:contact@mortz.dk">contact@mortz.dk</a></div>
         <button class="no-print" id="copy-email" style="font-size:12px;padding:5px 12px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:transparent;cursor:pointer;font-family:inherit">copy email</button>
       </div>
-      <form class="no-print" method="post" action="/contact.php" style="display:flex;flex-direction:column;gap:14px;max-width:480px">
+      <form class="no-print" method="post" action="/contact.php#contact" style="display:flex;flex-direction:column;gap:14px;max-width:480px">
         <?php if (isset($contactErrors['_general'])): ?>
-        <p style="color:var(--act);font-size:13px;margin:0"><?= h($contactErrors['_general']) ?></p>
+        <p role="alert" style="color:var(--act);font-size:13px;margin:0"><?= h($contactErrors['_general']) ?></p>
         <?php endif; ?>
-        <input class="visually-hidden" name="website" tabindex="-1" autocomplete="off">
+        <div class="visually-hidden" aria-hidden="true">
+          <input name="website" tabindex="-1" autocomplete="off">
+        </div>
         <div style="display:flex;flex-direction:column;gap:6px">
           <label for="t-name" style="font-size:12px;color:var(--text-secondary)">name</label>
           <input id="t-name" name="name" type="text" value="<?= h($contactValues['name']) ?>" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit">
           <?php if (isset($contactErrors['name'])): ?>
-          <span style="font-size:12px;color:var(--act)"><?= h($contactErrors['name']) ?></span>
+          <span role="alert" style="font-size:12px;color:var(--act)"><?= h($contactErrors['name']) ?></span>
           <?php endif; ?>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">
           <label for="t-email" style="font-size:12px;color:var(--text-secondary)">email</label>
           <input id="t-email" name="email" type="email" value="<?= h($contactValues['email']) ?>" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit">
           <?php if (isset($contactErrors['email'])): ?>
-          <span style="font-size:12px;color:var(--act)"><?= h($contactErrors['email']) ?></span>
+          <span role="alert" style="font-size:12px;color:var(--act)"><?= h($contactErrors['email']) ?></span>
           <?php endif; ?>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px">
           <label for="t-msg" style="font-size:12px;color:var(--text-secondary)">message</label>
           <textarea id="t-msg" name="message" rows="4" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;resize:vertical"><?= h($contactValues['message']) ?></textarea>
           <?php if (isset($contactErrors['message'])): ?>
-          <span style="font-size:12px;color:var(--act)"><?= h($contactErrors['message']) ?></span>
+          <span role="alert" style="font-size:12px;color:var(--act)"><?= h($contactErrors['message']) ?></span>
           <?php endif; ?>
         </div>
         <button type="submit" style="align-self:flex-start;padding:10px 20px;background:var(--accent);border:none;border-radius:6px;color:var(--btn-text);font-weight:700;font-family:inherit;cursor:pointer">send</button>

@@ -55,6 +55,12 @@
     // 3. Vim-style keyboard nav
     if (root) {
       root.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) {
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) {
+          return;
+        }
         var key = e.key;
         if (key !== 'j' && key !== 'k' && key !== 'g' && key !== 'G') {
           return;

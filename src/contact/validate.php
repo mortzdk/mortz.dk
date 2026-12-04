@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 // Validates a contact form submission. A non-empty honeypot ('website') marks it as a bot and short-circuits.
 function validate_submission(array $post): array {
-    $name = trim((string) ($post['name'] ?? ''));
-    $email = trim((string) ($post['email'] ?? ''));
-    $message = trim((string) ($post['message'] ?? ''));
-    $website = trim((string) ($post['website'] ?? ''));
+    $name = is_string($post['name'] ?? null) ? trim($post['name']) : '';
+    $email = is_string($post['email'] ?? null) ? trim($post['email']) : '';
+    $message = is_string($post['message'] ?? null) ? trim($post['message']) : '';
+    $website = is_string($post['website'] ?? null) ? trim($post['website']) : '';
 
     if ($website !== '') {
         return ['ok' => false, 'errors' => [], 'isBot' => true];

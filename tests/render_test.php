@@ -12,4 +12,19 @@ assert(str_contains($html, 'id="bio"'));
 assert(str_contains($html, 'id="contact"'));
 assert(substr_count($html, 'class="card cv-row') === 12); // 3 cvEarly + 9 cvRest
 
+// I2: failed-submission POST must land back on the contact section, not the page top.
+assert(str_contains($html, 'action="/contact.php#contact"'));
+
+// I1: honeypot must be removed from the accessibility tree, not just visually hidden.
+assert(preg_match('/<div class="visually-hidden" aria-hidden="true">\s*<input name="website"/', $html) === 1);
+
+// I2: error text must be announced via role="alert" when rendered.
+$contactErrors = ['_general' => 'Something went wrong.', 'name' => 'Please enter your name.'];
+$contactValues = ['name' => '', 'email' => '', 'message' => ''];
+ob_start();
+include __DIR__ . '/../public/index.php';
+$errorHtml = ob_get_clean();
+assert(str_contains($errorHtml, 'role="alert"') && substr_count($errorHtml, 'role="alert"') >= 2);
+assert(str_contains($errorHtml, 'Something went wrong.'));
+
 echo "render_test: all assertions passed\n";
