@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Not Found · mortz.dk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div data-theme="dark" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
+  <div class="container" style="max-width:520px;margin:0">
+    <div class="card" style="font-size:14px;line-height:1.7">
+      <div class="prompt" style="color:var(--accent)">$ cat <span data-path>.</span></div>
+      <div style="color:var(--text-secondary)">cat: <span data-path>.</span>: No such file or directory</div>
+      <div style="margin-top:20px;font-size:22px;font-weight:700;color:var(--text)">404 — Not Found</div>
+      <p style="color:var(--text-secondary);margin:8px 0 16px">This page doesn't exist. Check the URL, or head back.</p>
+      <a href="/" style="display:inline-block;padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">← back to mortz.dk</a>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-path]').forEach(function (el) {
+    el.textContent = location.pathname || '.';
+  });
+</script>
+</body>
+</html>
