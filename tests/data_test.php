@@ -13,6 +13,12 @@ assert(count(skills()) === 18);
 assert(count(skill_notes()) === 14);
 assert(count(homelab()) === 4);
 assert(homelab()[0]['links'][0]['url'] === 'https://github.com/mortzdk/mortz.dk');
+assert(homelab()[2]['links'][0]['url'] === 'https://github.com/mortzdk/onion');
+
+$goSkill = array_values(array_filter(skill_notes(), fn ($s) => $s['name'] === 'Go'))[0];
+assert($goSkill['links'][0]['url'] === 'https://github.com/mortzdk/rhizo');
+$cSkill = array_values(array_filter(skill_notes(), fn ($s) => $s['name'] === 'C'))[0];
+assert(count($cSkill['links']) === 2 && $cSkill['links'][1]['url'] === 'https://github.com/mortzdk/onion');
 assert(count(repos('/nonexistent/github-cache.json')) === 4);
 foreach (repos('/nonexistent/github-cache.json') as $r) {
     assert(isset($r['name'], $r['desc'], $r['lang'], $r['url'], $r['forkUrl'], $r['stars'], $r['forks']));
