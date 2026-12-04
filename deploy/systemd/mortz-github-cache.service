@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh mortz.dk GitHub project cache
+
+[Service]
+Type=oneshot
+User=morten
+ExecStart=/usr/bin/php /usr/share/webapps/mortz.dk/bin/refresh-github-cache.php
