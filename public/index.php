@@ -44,6 +44,7 @@ try {
 <title>Morten Houmøller Nygaard — Senior Software Engineer at Webbook</title>
 <meta name="description" content="Senior software engineer at Webbook, working in Go, PHP, C and Nginx. CV, open-source projects, and a self-hosted mail server homelab.">
 <link rel="canonical" href="https://mortz.dk/">
+<link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=<?= h($lastDeployed) ?>">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=<?= h($lastDeployed) ?>">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=<?= h($lastDeployed) ?>">

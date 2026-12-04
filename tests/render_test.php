@@ -11,6 +11,7 @@ assert(str_contains($html, (string) copyright_year())); // dynamic year present,
 assert(str_contains($html, 'id="bio"'));
 assert(str_contains($html, 'id="contact"'));
 assert(substr_count($html, 'class="card cv-row') === 12); // 3 cvEarly + 9 cvRest
+assert(str_contains($html, '<link rel="icon" href="/favicon.ico">')); // SEO tools probe this path directly, not just the <link> tags
 
 // I2: failed-submission POST must land back on the contact section, not the page top.
 assert(str_contains($html, 'action="/contact.php#contact"'));
