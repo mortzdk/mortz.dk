@@ -258,10 +258,12 @@ try {
     <div class="container">
       <h2 class="visually-hidden">Homelab</h2>
       <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:16px">$ systemctl status homelab</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:var(--text-secondary)">
-        <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></span>
-        <span><?= h($uptimeText) ?></span>
-      </div>
+      <?php
+      $homelabStatus = [
+          'Self-hosted mail server' => ['text' => $uptimeText, 'ok' => str_starts_with($uptimeText, 'mail.mortz.dk — up')],
+          'Onion project fuzzer' => ['text' => $fuzzerStatus, 'ok' => str_starts_with($fuzzerStatus, 'running')],
+      ];
+      ?>
       <div style="display:flex;flex-direction:column;gap:12px">
         <?php foreach (homelab() as $hl): ?>
         <div class="card">
@@ -274,10 +276,10 @@ try {
             <?php endforeach; ?>
           </div>
           <?php endif; ?>
-          <?php if ($hl['title'] === 'Onion project fuzzer'): ?>
+          <?php if (isset($homelabStatus[$hl['title']])): $st = $homelabStatus[$hl['title']]; ?>
           <div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--text-secondary)">
-            <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:<?= str_starts_with($fuzzerStatus, 'running') ? 'var(--accent)' : 'var(--text-secondary)' ?>"></span>
-            <span><?= h($fuzzerStatus) ?></span>
+            <span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;display:inline-block;background:<?= $st['ok'] ? 'var(--accent)' : 'var(--text-secondary)' ?>"></span>
+            <span><?= h($st['text']) ?></span>
           </div>
           <?php endif; ?>
         </div>
