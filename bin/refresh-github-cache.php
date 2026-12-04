@@ -36,6 +36,13 @@ if (!is_dir($cacheDir) && !mkdir($cacheDir, 0777, true) && !is_dir($cacheDir)) {
     exit(1);
 }
 
+// Don't rely on the invoking process's umask: the cache must be readable by
+// the http PHP-FPM user regardless of what umask the cron job runs under.
+if (!chmod($cacheDir, 0755)) {
+    fwrite(STDERR, "Failed to chmod cache directory {$cacheDir} to 0755\n");
+    exit(1);
+}
+
 $json = json_encode($repos);
 if ($json === false) {
     fwrite(STDERR, "Failed to encode repo list as JSON\n");
@@ -44,6 +51,14 @@ if ($json === false) {
 
 if (file_put_contents($tmpFile, $json) === false) {
     fwrite(STDERR, "Failed to write temporary cache file {$tmpFile}\n");
+    exit(1);
+}
+
+// chmod the temp file (not the final file) before rename(), since rename()
+// preserves the source file's mode -- this guarantees github-cache.json
+// ends up 0644 regardless of the umask that created the temp file.
+if (!chmod($tmpFile, 0644)) {
+    fwrite(STDERR, "Failed to chmod temporary cache file {$tmpFile} to 0644\n");
     exit(1);
 }
 
