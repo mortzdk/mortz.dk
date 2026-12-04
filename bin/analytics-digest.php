@@ -21,8 +21,10 @@ if ($sent === false) {
 }
 
 // 90-day row-level retention: delete anything older, regardless of whether the mail send above succeeded.
-$pdo->exec('DELETE FROM hits WHERE ts < NOW() - INTERVAL 90 DAY');
-$pdo->exec('DELETE FROM events WHERE ts < NOW() - INTERVAL 90 DAY');
+// ts is always stored in UTC; UTC_TIMESTAMP() (not NOW(), which returns the connection/session's
+// timezone) keeps the purge boundary unambiguously UTC regardless of the DB session's timezone setting.
+$pdo->exec('DELETE FROM hits WHERE ts < UTC_TIMESTAMP() - INTERVAL 90 DAY');
+$pdo->exec('DELETE FROM events WHERE ts < UTC_TIMESTAMP() - INTERVAL 90 DAY');
 
 // Non-zero exit on mail failure so a systemd timer's own failure tracking surfaces a persistently
 // broken MTA, rather than the digest silently stopping forever with no operator-visible signal.

@@ -3,8 +3,13 @@ declare(strict_types=1);
 
 // Builds the plain-text weekly analytics digest body for the half-open window [$from, $to).
 function build_digest(PDO $pdo, DateTimeImmutable $from, DateTimeImmutable $to): string {
-    $fromStr = $from->format('Y-m-d H:i:s');
-    $toStr = $to->format('Y-m-d H:i:s');
+    // hits.ts/events.ts are always stored in UTC (see analytics_now_utc() in log.php), but $from/$to
+    // may be constructed in the caller's local timezone (e.g. Europe/Copenhagen in production). Convert
+    // to UTC before building the SQL range, or every week loses the 1-2 hours of offset as silently
+    // excluded data. The human-readable header below intentionally keeps the original $from/$to as
+    // given, so it still reads as the caller's own local calendar week.
+    $fromStr = $from->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+    $toStr = $to->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
     $range = ['from' => $fromStr, 'to' => $toStr];
 
     $pageviews = (int) one($pdo, 'SELECT COUNT(*) FROM hits WHERE ts >= :from AND ts < :to', $range);

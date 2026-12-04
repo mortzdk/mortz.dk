@@ -35,4 +35,20 @@ assert(str_contains($digest, 'America/New_York: 1'));
 assert(str_contains($digest, '4g: 2'));
 assert(str_contains($digest, 'wifi: 1'));
 
+// Timezone boundary: $from/$to built in a non-UTC timezone (Europe/Copenhagen, UTC+1 in December)
+// must be converted to UTC before being bound into the SQL range, or rows in the UTC+1 offset window
+// are silently dropped/included on the wrong side of the boundary.
+$pdo->exec('DELETE FROM hits'); $pdo->exec('DELETE FROM events');
+
+$tzFrom = new DateTimeImmutable('2026-12-01 00:00:00', new DateTimeZone('Europe/Copenhagen'));
+$tzTo = new DateTimeImmutable('2026-12-08 00:00:00', new DateTimeZone('Europe/Copenhagen'));
+// UTC-converted lower bound is 2026-11-30 23:00:00 UTC (Copenhagen is UTC+1 in December).
+$stmt = $pdo->prepare('INSERT INTO hits (ts, path, query, referrer_host, referrer_path, ua_raw, browser, browser_version, os, device_type, accept_language, visitor_hash) VALUES (:ts, \'/\', \'\', NULL, NULL, \'x\', \'Chrome\', \'131\', \'Windows\', \'desktop\', \'en-US\', :vh)');
+$stmt->execute(['ts' => '2026-11-30 23:00:01', 'vh' => 'in-bound']); // just after the UTC-converted lower bound
+$stmt->execute(['ts' => '2026-11-30 22:59:59', 'vh' => 'out-of-bound']); // just before it
+
+$tzDigest = build_digest($pdo, $tzFrom, $tzTo);
+assert(str_contains($tzDigest, '1 pageviews')); // only the in-bound row counted, not both
+assert(str_contains($tzDigest, '2026-12-01 to 2026-12-08')); // header keeps the original local dates
+
 echo "analytics_digest_test: all assertions passed\n";
