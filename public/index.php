@@ -127,9 +127,9 @@ try {
         Adding features to <a href="https://github.com/mortzdk/onion">Onion</a>, my multi-layer load balancer written in C, and getting it ready for an alpha release.
       </p>
       <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="https://github.com/mortzdk/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
-        <a href="https://www.linkedin.com/in/morten-n-01a124b6/" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">LinkedIn</a>
-        <a href="https://news.ycombinator.com/user?id=mortz" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
+        <a href="https://github.com/mortzdk/" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">GitHub</a>
+        <a href="https://www.linkedin.com/in/morten-n-01a124b6/" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">LinkedIn</a>
+        <a href="https://news.ycombinator.com/user?id=mortz" rel="me" style="padding:8px 16px;border:1px solid var(--border);border-radius:6px;color:var(--text)">Hacker News</a>
       </div>
     </div>
   </section>

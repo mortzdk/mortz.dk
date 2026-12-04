@@ -22,6 +22,7 @@ assert(str_contains($html, 'aria-labelledby="skills-heading"') && str_contains($
 assert(str_contains($html, 'aria-labelledby="projects-heading"') && str_contains($html, 'id="projects-heading"'));
 assert(preg_match('/<h3 style="margin:0;font-size:16px;font-weight:600;color:var\(--text\)">/', $html) === 1); // project names are real headings
 assert(str_contains($html, '<a href="/uses">uses</a>'));
+assert(substr_count($html, 'rel="me"') === 3); // GitHub, LinkedIn, Hacker News identity links
 assert(str_contains($html, 'href="https://github.com/mortzdk/onion">Onion</a>, my multi-layer load balancer')); // "now" block
 assert(str_contains($html, 'aria-labelledby="homelab-heading"') && str_contains($html, 'id="homelab-heading"'));
 assert(str_contains($html, 'aria-labelledby="contact-heading"') && str_contains($html, 'id="contact-heading"'));
