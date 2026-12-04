@@ -190,16 +190,20 @@ $uptimeText = homelab_uptime_text();
   <section style="padding:32px 0 64px">
     <div class="container">
       <h2 class="visually-hidden">Projects</h2>
-      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">$ ls ~/github --sort=recent</div>
+      <div class="prompt" style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">$ ls ~/github --sort=stars</div>
       <div style="color:var(--text-secondary);font-size:12px;margin-bottom:16px">Live from the GitHub API, refreshed every few hours. Fork links go straight to GitHub.</div>
       <div class="scrollbox" style="display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding-right:8px">
         <?php foreach (repos() as $r): ?>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
             <span style="font-size:16px;font-weight:600;color:var(--text)"><?= h($r['name']) ?></span>
-            <?php if ($r['lang'] !== ''): ?>
-            <span class="tag" style="padding:3px 9px;font-size:11px"><?= h($r['lang']) ?></span>
-            <?php endif; ?>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <a href="<?= h($r['url'] . '/stargazers') ?>" style="font-size:11px;color:var(--text-secondary)">★ <?= (int) $r['stars'] ?></a>
+              <span style="font-size:11px;color:var(--text-secondary)"><?= (int) $r['forks'] ?> forks</span>
+              <?php if ($r['lang'] !== ''): ?>
+              <span class="tag" style="padding:3px 9px;font-size:11px"><?= h($r['lang']) ?></span>
+              <?php endif; ?>
+            </div>
           </div>
           <p style="margin:8px 0 12px;color:var(--text-secondary);font-size:14px;line-height:1.6"><?= h($r['desc']) ?></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">

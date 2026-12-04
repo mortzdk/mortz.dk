@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // Fetches a user's public repos via $httpGet (returns the raw body, or false on failure)
-// and normalizes them into the same shape repos() returns, most recently pushed first.
+// and normalizes them into the same shape repos() returns, sorted by stars descending.
 function fetch_repos(callable $httpGet, string $username = 'mortzdk'): array {
     $body = $httpGet("https://api.github.com/users/{$username}/repos?sort=pushed&per_page=100");
     if ($body === false) {
@@ -22,7 +22,7 @@ function fetch_repos(callable $httpGet, string $username = 'mortzdk'): array {
 
     $decoded = array_values(array_filter($decoded, fn(array $r): bool => ($r['fork'] ?? false) !== true));
 
-    usort($decoded, fn(array $a, array $b): int => strcmp((string) ($b['pushed_at'] ?? ''), (string) ($a['pushed_at'] ?? '')));
+    usort($decoded, fn(array $a, array $b): int => (int) ($b['stargazers_count'] ?? 0) <=> (int) ($a['stargazers_count'] ?? 0));
 
     return array_map(function (array $r): array {
         $htmlUrl = (string) $r['html_url'];
@@ -34,6 +34,8 @@ function fetch_repos(callable $httpGet, string $username = 'mortzdk'): array {
             'lang' => (string) ($r['language'] ?? ''),
             'url' => $htmlUrl,
             'forkUrl' => $htmlUrl . '/fork',
+            'stars' => (int) ($r['stargazers_count'] ?? 0),
+            'forks' => (int) ($r['forks_count'] ?? 0),
         ];
     }, $decoded);
 }

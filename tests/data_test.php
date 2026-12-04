@@ -14,7 +14,8 @@ assert(count(skill_notes()) === 14);
 assert(count(homelab()) === 2);
 assert(count(repos('/nonexistent/github-cache.json')) === 4);
 foreach (repos('/nonexistent/github-cache.json') as $r) {
-    assert(isset($r['name'], $r['desc'], $r['lang'], $r['url'], $r['forkUrl']));
+    assert(isset($r['name'], $r['desc'], $r['lang'], $r['url'], $r['forkUrl'], $r['stars'], $r['forks']));
+    assert(is_int($r['stars']) && is_int($r['forks']));
 }
 
 echo "data_test: all assertions passed\n";
