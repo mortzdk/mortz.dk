@@ -198,8 +198,14 @@ $uptimeText = homelab_uptime_text();
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
             <span style="font-size:16px;font-weight:600;color:var(--text)"><?= h($r['name']) ?></span>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <a href="<?= h($r['url'] . '/stargazers') ?>" style="font-size:11px;color:var(--text-secondary)">★ <?= (int) $r['stars'] ?></a>
-              <span style="font-size:11px;color:var(--text-secondary)"><?= (int) $r['forks'] ?> forks</span>
+              <a href="<?= h($r['url'] . '/stargazers') ?>" aria-label="<?= (int) $r['stars'] ?> stars" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <?= (int) $r['stars'] ?>
+              </a>
+              <span aria-label="<?= (int) $r['forks'] ?> forks" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                <?= (int) $r['forks'] ?>
+              </span>
               <?php if ($r['lang'] !== ''): ?>
               <span class="tag" style="padding:3px 9px;font-size:11px"><?= h($r['lang']) ?></span>
               <?php endif; ?>
