@@ -22,13 +22,13 @@ scripts, not a test framework.
   refreshed on a timer — never fetched live on page load).
 - `src/analytics/` — a small self-hosted, cookie-free analytics system:
   server-side hit/event logging to MariaDB, salted/daily-rotating visitor
-  hashes (no IP ever stored), and a weekly plain-text email digest with a
-  90-day row-level retention purge. No third-party analytics, no cookies,
-  no client-side tracking library.
+  hashes (no IP ever stored), and plain-text email digests (daily and
+  weekly) with a 90-day row-level retention purge. No third-party
+  analytics, no cookies, no client-side tracking library.
 - `deploy/` — reference nginx location block, systemd unit files for the
-  two background timers (GitHub cache refresh, analytics digest), and a
-  `git-hooks/post-merge` hook. These describe the deployment, they aren't
-  applied automatically.
+  background timers (GitHub cache refresh, daily analytics digest, weekly
+  analytics digest), and a `git-hooks/post-merge` hook. These describe the
+  deployment, they aren't applied automatically.
 - `tests/` — one `*_test.php` file per unit, run directly with `php`.
 
 ## Deploying
